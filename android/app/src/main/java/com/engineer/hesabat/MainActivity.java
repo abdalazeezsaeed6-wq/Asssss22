@@ -212,7 +212,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    private final class AndroidFilesBridge {
+    public final class AndroidFilesBridge {
         @JavascriptInterface
         public void saveFile(String dataUrl, String fileName, String mimeType) {
             try {
