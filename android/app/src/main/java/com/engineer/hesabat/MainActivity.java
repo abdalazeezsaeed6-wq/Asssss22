@@ -13,7 +13,10 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import androidx.webkit.ServiceWorkerClientCompat;
+import androidx.webkit.ServiceWorkerControllerCompat;
 import androidx.webkit.WebViewAssetLoader;
+import androidx.webkit.WebViewFeature;
 
 public class MainActivity extends Activity {
     private static final String LOCAL_HOST = "appassets.androidplatform.net";
@@ -31,6 +34,19 @@ public class MainActivity extends Activity {
         final WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
+
+        // Keep the bundled service worker working offline when the WebView supports it.
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE)) {
+            ServiceWorkerControllerCompat.getInstance().setServiceWorkerClient(
+                    new ServiceWorkerClientCompat() {
+                        @Override
+                        public android.webkit.WebResourceResponse shouldInterceptRequest(
+                                WebResourceRequest request) {
+                            return assetLoader.shouldInterceptRequest(request.getUrl());
+                        }
+                    }
+            );
+        }
 
         webView = new WebView(this);
         webView.setBackgroundColor(Color.rgb(242, 244, 243));
