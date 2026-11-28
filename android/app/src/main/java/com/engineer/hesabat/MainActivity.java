@@ -44,8 +44,6 @@ public class MainActivity extends Activity {
         getWindow().setStatusBarColor(Color.rgb(27, 42, 48));
         getWindow().setNavigationBarColor(Color.rgb(27, 42, 48));
 
-        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
-
         final WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
